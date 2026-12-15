@@ -345,8 +345,10 @@ function integerToOrdinal(n) {
     return ORDINAL_SPECIAL[Number(n)]
   }
 
-  // For numbers > 10, add appropriate suffix to cardinal (dropSpaces=true)
-  let cardinal = integerToWords(n, true)
+  // For numbers > 10, add the suffix to the spaced cardinal's last word. TDK
+  // writes multi-word numbers apart (on bir, yüz yirmi bir), and an ordinal
+  // keeps the cardinal's spacing: on birinci, yirmi birinci yüzyıl
+  let cardinal = integerToWords(n, false)
   // dört softens its final t before the suffix, as in ORDINAL_SPECIAL[4]: dördüncü
   if (cardinal.endsWith('dört')) cardinal = cardinal.slice(0, -1) + 'd'
   const suffix = getOrdinalSuffix(cardinal)
@@ -364,7 +366,7 @@ function integerToOrdinal(n) {
  * @example
  * toOrdinal(1)    // 'birinci'
  * toOrdinal(2)    // 'ikinci'
- * toOrdinal(21)   // 'yirmibirinci'
+ * toOrdinal(21)   // 'yirmi birinci'
  */
 function toOrdinal(value) {
   const integerPart = parseOrdinalValue(value)
